@@ -1,11 +1,510 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" class="h-full bg-[#0a0a0a] text-gray-100 selection:bg-[#facc15] selection:text-[#0a0a0a]">
 <head>
     <meta charset="UTF-8">
-    <title>Share C</title>
-    <style>body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f4f4f4; }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>c.share.com.ly | Premium PDF to JPG Converter</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fefdf0',
+                            100: '#fefbe1',
+                            200: '#fdf7b7',
+                            300: '#fbe26c',
+                            400: '#facc15', // Bee-Gold
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                        },
+                        luxury: {
+                            950: '#0a0a0a',
+                            900: '#121212',
+                            800: '#1a1a1a',
+                            700: '#262626',
+                            600: '#404040',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- PDF.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Configure PDF.js Worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+
+    <!-- JSZip Library for multi-download packaging -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <style>
+        /* Custom scrollbar matching premium dark aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #facc15;
+        }
+        
+        /* Shimmer effect for premium loader */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-bg {
+            background: linear-gradient(90deg, #121212 25%, #1a1a1a 50%, #121212 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+    </style>
 </head>
-<body>
-    <h1>مستودع الحرف (C) جاهز للاستخدام 📊</h1>
+<body class="h-full font-sans flex flex-col justify-between antialiased overflow-x-hidden">
+
+    <!-- Premium Background Glow Elements -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] bg-gradient-to-b from-gold-400/5 to-transparent blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Header Navigation -->
+    <header class="relative z-10 border-b border-luxury-800/60 bg-luxury-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <a href="https://share.com.ly" target="_blank" class="flex items-center space-x-3 group transition-opacity duration-300 hover:opacity-90">
+                <!-- Premium Bee Logo Icon -->
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-300 to-gold-500 flex items-center justify-center shadow-lg shadow-gold-500/10 transition-transform duration-500 group-hover:scale-105">
+                    <svg class="w-5 h-5 text-luxury-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-sm font-semibold tracking-[0.2em] text-white uppercase">c.share.com.ly</span>
+                    <span class="text-[10px] text-gold-400 tracking-wider font-medium uppercase">PDF to Image Converter</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-xs font-semibold tracking-widest uppercase">
+                <a href="https://share.com.ly" target="_blank" class="text-gray-400 hover:text-gold-400 transition-colors duration-300 flex items-center gap-1.5">
+                    Main Hub <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60"></i>
+                </a>
+                <a href="https://a.share.com.ly" target="_blank" class="text-gray-400 hover:text-gold-400 transition-colors duration-300 flex items-center gap-1.5">
+                    Image to PDF <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60"></i>
+                </a>
+                <a href="https://b.share.com.ly" target="_blank" class="text-gray-400 hover:text-gold-400 transition-colors duration-300 flex items-center gap-1.5">
+                    Image Compressor <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60"></i>
+                </a>
+            </nav>
+
+            <!-- Status / Privacy Badge -->
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-gold-400/20 bg-gold-400/5 text-[10px] font-semibold tracking-wider uppercase text-gold-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+                100% Local & Secure
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="relative z-10 flex-grow max-w-5xl w-full mx-auto px-6 py-12 md:py-20 flex flex-col justify-center">
+        
+        <!-- Hero Copy -->
+        <div class="text-center mb-12 max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-luxury-800 bg-luxury-900 text-xs text-gray-400 mb-6">
+                <span class="text-gold-400">★</span> Premium Browser Utility
+            </div>
+            <h1 class="text-4xl md:text-5xl font-light tracking-tight text-white mb-4">
+                Convert PDF pages into <span class="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 to-gold-500">Pristine Images</span>
+            </h1>
+            <p class="text-sm md:text-base text-gray-400 leading-relaxed font-light">
+                Absolute data privacy. Your documents are processed entirely inside your browser and never touch a external server.
+            </p>
+        </div>
+
+        <!-- Dynamic Warning Notification (Hidden by default, triggered on >30 pages) -->
+        <div id="large-file-warning" class="hidden mb-8 transform transition-all duration-500 scale-95 opacity-0">
+            <div class="p-5 rounded-xl border border-gold-400/20 bg-gradient-to-r from-gold-500/5 to-transparent backdrop-blur-sm flex items-start gap-4">
+                <div class="p-2 rounded-lg bg-gold-400/10 text-gold-400 flex-shrink-0">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-white tracking-wide">Large Document Detected</h3>
+                    <p id="warning-text" class="text-xs text-gray-400 mt-1 leading-relaxed">
+                        This is a large document. Local processing may require additional time and system resources.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Upload & Interactive Zone -->
+        <div class="relative bg-luxury-900 border border-luxury-800/80 rounded-2xl shadow-2xl p-6 md:p-10 overflow-hidden">
+            
+            <!-- Drag and Drop Zone -->
+            <div id="dropzone" class="relative group border border-dashed border-luxury-700 hover:border-gold-400/60 rounded-xl transition-all duration-300 cursor-pointer p-8 md:p-16 flex flex-col items-center justify-center text-center">
+                <input type="file" id="file-input" accept="application/pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                
+                <div class="w-16 h-16 rounded-full bg-luxury-800 flex items-center justify-center mb-6 border border-luxury-700 group-hover:border-gold-400/30 group-hover:bg-luxury-800/80 transition-all duration-300">
+                    <i data-lucide="upload-cloud" class="w-8 h-8 text-gray-400 group-hover:text-gold-400 transition-colors duration-300"></i>
+                </div>
+
+                <h3 class="text-base font-semibold text-white mb-2 tracking-wide">Drag and drop your PDF here</h3>
+                <p class="text-xs text-gray-400 max-w-xs leading-relaxed mb-4">or click to browse your local directory</p>
+                <span class="px-4 py-2 rounded-lg bg-luxury-950 text-[10px] font-bold tracking-widest text-gold-400 uppercase border border-luxury-800">Select PDF File</span>
+            </div>
+
+            <!-- Active Processing Overlay (Hidden by default) -->
+            <div id="processing-overlay" class="hidden absolute inset-0 bg-luxury-950/95 backdrop-blur-md flex flex-col items-center justify-center p-6 z-20">
+                <div class="w-full max-w-md text-center">
+                    
+                    <!-- Elite Stopwatch / Timer & Processing Icon -->
+                    <div class="relative w-24 h-24 mx-auto mb-8 flex items-center justify-center">
+                        <!-- Pulse Outer Ring -->
+                        <div class="absolute inset-0 rounded-full border-2 border-gold-400/20 animate-ping"></div>
+                        <!-- Rotating Inner Ring -->
+                        <div class="absolute inset-0 rounded-full border-t-2 border-b-2 border-gold-400 animate-spin"></div>
+                        <!-- Center Icon (Stopwatch) -->
+                        <div class="w-16 h-16 rounded-full bg-luxury-900 border border-luxury-800 flex items-center justify-center z-10">
+                            <i id="timer-icon" data-lucide="timer" class="w-8 h-8 text-gold-400 animate-pulse"></i>
+                        </div>
+                    </div>
+
+                    <h3 class="text-lg font-semibold text-white tracking-wide mb-2">Converting Document</h3>
+                    
+                    <!-- Live Status Text -->
+                    <p id="status-text" class="text-xs text-gray-400 mb-6 leading-relaxed">
+                        Initializing renderer... Please keep this tab active.
+                    </p>
+
+                    <!-- Custom Progress Bar -->
+                    <div class="w-full h-1.5 bg-luxury-800 rounded-full overflow-hidden mb-4">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-gold-500 to-gold-300 w-0 transition-all duration-300 ease-out"></div>
+                    </div>
+
+                    <!-- Progress Statistics -->
+                    <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                        <span id="progress-percent">0%</span>
+                        <span id="time-elapsed" class="text-gold-400">00:00s</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Output & Results Gallery Section (Hidden until files processed) -->
+        <div id="output-section" class="hidden mt-12 transition-all duration-500">
+            
+            <!-- Gallery Header / Batch Controls -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-luxury-800">
+                <div>
+                    <h2 class="text-xl font-semibold text-white tracking-wide">Converted Pages</h2>
+                    <p id="page-count-summary" class="text-xs text-gray-400 mt-1">Ready to download</p>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <!-- Reset Button -->
+                    <button id="reset-btn" class="px-4 py-2.5 rounded-xl border border-luxury-800 bg-luxury-900 hover:bg-luxury-800 text-xs font-semibold text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Clear All
+                    </button>
+                    <!-- Download All as ZIP Button -->
+                    <button id="download-all-btn" class="px-6 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 active:scale-[0.98] text-luxury-950 text-xs font-bold tracking-wider uppercase transition-all duration-300 flex items-center gap-2 shadow-lg shadow-gold-400/10">
+                        <i data-lucide="folder-archive" class="w-4 h-4"></i> Download All (ZIP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Grid -->
+            <div id="images-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Converted items injected here dynamically -->
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-luxury-800/60 bg-luxury-950/40 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-6 h-6 rounded bg-gold-400 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 text-luxury-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500 tracking-wider">© 2024 <a href="https://share.com.ly" target="_blank" class="hover:underline text-gray-400">share.com.ly</a>. Secure local utilities.</span>
+            </div>
+            <div class="flex items-center gap-6 text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-gold-400"></i> Zero Server Uploads</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="cpu" class="w-4 h-4 text-gold-400"></i> Client-Side Processing</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Scripting -->
+    <script>
+        // DOM Elements
+        const fileInput = document.getElementById('file-input');
+        const dropzone = document.getElementById('dropzone');
+        const largeFileWarning = document.getElementById('large-file-warning');
+        const processingOverlay = document.getElementById('processing-overlay');
+        const statusText = document.getElementById('status-text');
+        const progressBar = document.getElementById('progress-bar');
+        const progressPercent = document.getElementById('progress-percent');
+        const timeElapsed = document.getElementById('time-elapsed');
+        const outputSection = document.getElementById('output-section');
+        const pageCountSummary = document.getElementById('page-count-summary');
+        const imagesGrid = document.getElementById('images-grid');
+        const resetBtn = document.getElementById('reset-btn');
+        const downloadAllBtn = document.getElementById('download-all-btn');
+
+        // State variables
+        let convertedImages = []; // Array of { name: String, blob: Blob, dataUrl: String }
+        let timerInterval = null;
+        let startTime = null;
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Drag and drop event listeners
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropzone.classList.add('border-gold-400', 'bg-gold-400/[0.02]');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('border-gold-400', 'bg-gold-400/[0.02]');
+            }, false);
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length > 0 && files[0].type === 'application/pdf') {
+                processPDF(files[0]);
+            } else {
+                alert('Please upload a valid PDF file.');
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const files = e.target.files;
+            if (files.length > 0) {
+                processPDF(files[0]);
+            }
+        });
+
+        // Reset state
+        resetBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            convertedImages = [];
+            imagesGrid.innerHTML = '';
+            outputSection.classList.add('hidden');
+            largeFileWarning.classList.add('hidden');
+            largeFileWarning.classList.remove('scale-100', 'opacity-100');
+            largeFileWarning.classList.add('scale-95', 'opacity-0');
+        });
+
+        // Format duration into MM:SS
+        function formatTime(ms) {
+            const totalSeconds = Math.floor(ms / 1000);
+            const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+            const seconds = String(totalSeconds % 60).padStart(2, '0');
+            return `${minutes}:${seconds}s`;
+        }
+
+        // Start Stopwatch
+        function startTimer() {
+            startTime = Date.now();
+            timeElapsed.textContent = "00:00s";
+            timerInterval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                timeElapsed.textContent = formatTime(elapsed);
+            }, 1000);
+        }
+
+        // Stop Stopwatch
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        // Process PDF File
+        async function processPDF(file) {
+            // Reset state first
+            convertedImages = [];
+            imagesGrid.innerHTML = '';
+            largeFileWarning.classList.add('hidden');
+
+            // Start processing overlay
+            processingOverlay.classList.remove('hidden');
+            statusText.textContent = "Reading document structure...";
+            progressBar.style.width = '0%';
+            progressPercent.textContent = '0%';
+            startTimer();
+
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                const totalPages = pdf.numPages;
+
+                // Page count validation threshold check (>30 pages)
+                if (totalPages > 30) {
+                    largeFileWarning.classList.remove('hidden');
+                    // Trigger reflow for transition
+                    void largeFileWarning.offsetWidth;
+                    largeFileWarning.classList.remove('scale-95', 'opacity-0');
+                    largeFileWarning.classList.add('scale-100', 'opacity-100');
+                }
+
+                // Loop and render pages
+                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+                    statusText.textContent = `Processing page ${pageNum} of ${totalPages}... We are finalizing your conversion, please keep this tab open.`;
+                    
+                    const page = await pdf.getPage(pageNum);
+                    
+                    // High quality scaling factor
+                    const viewport = page.getViewport({ scale: 2.0 });
+                    
+                    // Render to hidden canvas
+                    const canvas = document.createElement('canvas');
+                    const context = canvas.getContext('2d');
+                    canvas.height = viewport.height;
+                    canvas.width = viewport.width;
+
+                    const renderContext = {
+                        canvasContext: context,
+                        viewport: viewport
+                    };
+
+                    await page.render(renderContext).promise;
+
+                    // Convert to Image Blob & Data URL
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+                    
+                    const fileName = `${file.name.replace(/\.[^/.]+$/, "")}_page_${pageNum}.jpg`;
+                    convertedImages.push({ name: fileName, blob: blob, dataUrl: dataUrl });
+
+                    // Update progress
+                    const percent = Math.round((pageNum / totalPages) * 100);
+                    progressBar.style.width = `${percent}%`;
+                    progressPercent.textContent = `${percent}%`;
+                }
+
+                // Finish rendering
+                stopTimer();
+                processingOverlay.classList.add('hidden');
+                renderGallery(file.name);
+
+            } catch (error) {
+                console.error("Error during PDF processing:", error);
+                alert("An error occurred while parsing the PDF. Please make sure it is not encrypted or corrupted.");
+                stopTimer();
+                processingOverlay.classList.add('hidden');
+            }
+        }
+
+        // Render gallery grid
+        function renderGallery(originalName) {
+            imagesGrid.innerHTML = '';
+            pageCountSummary.textContent = `${convertedImages.length} ${convertedImages.length === 1 ? 'page' : 'pages'} successfully converted`;
+
+            convertedImages.forEach((imgData, index) => {
+                const card = document.createElement('div');
+                card.className = "group relative bg-luxury-900 border border-luxury-800 rounded-xl overflow-hidden hover:border-gold-400/40 transition-all duration-300 flex flex-col justify-between";
+                
+                card.innerHTML = `
+                    <!-- Thumbnail container -->
+                    <div class="relative aspect-[3/4] overflow-hidden bg-luxury-950 flex items-center justify-center p-4">
+                        <img src="${imgData.dataUrl}" alt="Page ${index + 1}" class="max-w-full max-h-full object-contain shadow-lg rounded transform group-hover:scale-[1.02] transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-luxury-950 via-transparent to-transparent opacity-80"></div>
+                        
+                        <!-- Page Number Badge -->
+                        <span class="absolute top-4 left-4 px-2.5 py-1 rounded bg-luxury-950/90 border border-luxury-800 text-[10px] font-bold tracking-wider uppercase text-gold-400">
+                            Page ${index + 1}
+                        </span>
+                    </div>
+
+                    <!-- Metadata & Download button -->
+                    <div class="p-4 bg-luxury-900 border-t border-luxury-800/80 flex items-center justify-between gap-2">
+                        <div class="truncate pr-2">
+                            <p class="text-xs font-semibold text-white truncate">${imgData.name}</p>
+                            <p class="text-[10px] text-gray-500 mt-0.5">${(imgData.blob.size / 1024).toFixed(1)} KB</p>
+                        </div>
+                        <a href="${imgData.dataUrl}" download="${imgData.name}" class="p-2.5 rounded-lg bg-luxury-800 hover:bg-gold-400 hover:text-luxury-950 text-gray-400 transition-all duration-300 flex-shrink-0">
+                            <i data-lucide="download" class="w-4.5 h-4.5"></i>
+                        </a>
+                    </div>
+                `;
+
+                imagesGrid.appendChild(card);
+            });
+
+            // Re-initialize icons inside dynamic items
+            lucide.createIcons();
+            
+            // Show gallery section
+            outputSection.classList.remove('hidden');
+            outputSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Download all as ZIP
+        downloadAllBtn.addEventListener('click', async () => {
+            if (convertedImages.length === 0) return;
+
+            const originalBtnContent = downloadAllBtn.innerHTML;
+            downloadAllBtn.disabled = true;
+            downloadAllBtn.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Packaging ZIP...`;
+            lucide.createIcons();
+
+            try {
+                const zip = new JSZip();
+                convertedImages.forEach(img => {
+                    zip.file(img.name, img.blob);
+                });
+
+                const content = await zip.generateAsync({ type: "blob" });
+                const zipUrl = URL.createObjectURL(content);
+                
+                const link = document.createElement('a');
+                link.href = zipUrl;
+                link.download = `converted_pages_${Date.now()}.zip`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(zipUrl);
+            } catch (err) {
+                console.error("ZIP creation failed:", err);
+                alert("Could not package multiple images. Please download pages individually.");
+            } finally {
+                downloadAllBtn.disabled = false;
+                downloadAllBtn.innerHTML = originalBtnContent;
+                lucide.createIcons();
+            }
+        });
+    </script>
 </body>
 </html>
